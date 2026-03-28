@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FunkoPop Store - Zaa</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>🛍️ FunkoPop Store - Zaa</h1>
+            <nav>
+                <a href="#" onclick="showSection('home')">Inicio</a>
+                <a href="#" onclick="showSection('shop')">Tienda</a>
+                <a href="#" onclick="showSection('favorites')">Favoritos❤️ (<span id="fav-count">0</span>)</a>
+                <a href="#" onclick="showSection('cart')">Carrito 🛒  (<span id="cart-count">0</span>)</a>
+                <a href="#" onclick="showRegister()">Registrarse</a>
+            </nav>
+        </div>
+    </header>
+
+    <!--Inicio-->
+    <section id="home" class="section">
+        <div class="hero">
+            <h2>¡Bienvenido a FunkoPop Store - Zaa!</h2>
+            
+            <p>Hola, Mi nombre es Francis Zaa y estoy desarrollando esta tienda online con el objetivo de brindarte los mejores Funko Pop de calidad y confianza.</p>
+            
+            <div class="categories">
+                Dragon Ball • Naruto • Marvel
+            </div>
+            
+            <button onclick="showSection('shop')" class="btn-primary btn-large">
+                Explorar la Tienda
+            </button>
+        </div>
+    </section>
+
+    <!--Tienda-->
+    <section id="shop" class="section hidden">
+        <h2>Tiendieta - Funko Pop</h2>
+        
+        <div class="filters">
+            <button onclick="filterCategory('all')" class="filter-btn active">Todos</button>
+            <button onclick="filterCategory('dragonball')" class="filter-btn">🐉 Dragon Ball</button>
+            <button onclick="filterCategory('naruto')" class="filter-btn">🍥 Naruto</button>
+            <button onclick="filterCategory('marvel')" class="filter-btn">🦸 Marvel</button>
+        </div>
+
+        <div id="products" class="products-grid"></div>
+    </section>
+
+    <!--Favoritos-->
+    <section id="favorites" class="section hidden">
+        <div class="section-header">
+            <h2>Mis Favoritos ❤️</h2>
+            <button onclick="showSection('home')" class="btn-secondary">← Volver al Inicio</button>
+        </div>
+        <div id="favorites-list" class="products-grid"></div>
+    </section>
+
+    <!--Carrito-->
+    <section id="cart" class="section hidden">
+        <div class="section-header">
+            <h2>🛒 Tu Carrito</h2>
+        </div>
+        <div id="cart-items" class="products-grid"></div>
+        <h3 class="total">Total: S/<span id="cart-total">0</span></h3>
+        
+        <div class="cart-buttons">
+            <button onclick="checkout()" class="btn-primary">Proceder al Pago</button>
+            <button onclick="clearCart()" class="btn-secondary">Vaciar Carrito</button>
+        </div>
+    </section>
+
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">×</span>
+            <img id="modal-image" src="" alt="">
+            <h2 id="modal-name"></h2>
+            <p id="modal-category" class="category"></p>
+            <p id="modal-price" class="price"></p>
+            <p id="modal-description">Figura coleccionable. Perfecta para todos.</p>
+            
+            <div class="modal-buttons">
+                <button onclick="addCurrentToCart()" class="btn-primary">🛒 Añadir al Carrito</button>
+                <button onclick="toggleFavoriteFromModal()" class="btn-favorite">❤️ Favorito</button>
+            </div>
+        </div>
+    </div>
+
+    <!--Registrase-->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideRegister()">×</span>
+            <h3>Crear Cuenta</h3>
+            <input type="text" id="name" placeholder="Nombre">
+            <input type="email" id="email" placeholder="Correo electrónico">
+            <button onclick="register()" class="btn-primary">Registrarse</button>
+            <button onclick="hideRegister()" class="btn-secondary">Cancelar</button>
+        </div>
+    </div>
+
+    <!--Barra Lateral-->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>🛒 Tu Carrito (<span id="sidebar-cart-count">0</span>)</h2>
+            <span class="close-sidebar" onclick="closeCartSidebar()">✕</span>
+        </div>
+        
+        <div id="sidebar-cart-items" class="sidebar-cart-items"></div>
+        
+        <div class="cart-footer">
+            <div class="total-line">
+                <strong>Total:</strong>
+                <strong>S/<span id="sidebar-cart-total">0</span></strong>
+            </div>
+            
+            <button onclick="goToCart()" class="btn-secondary" style="width:100%; margin-bottom:12px; padding:14px; font-size:16px;">
+                Vaciar Carrito
+            </button>
+            
+            <button onclick="checkout()" class="btn-primary" style="width:100%; padding:14px; font-size:16px;">
+                Proceder al Pago
+            </button>
+        </div>
+    </div>
+
+    <div id="cart-overlay" class="cart-overlay" onclick="closeCartSidebar()"></div>
+    <div id="toast" class="toast">Producto agregado 🛒</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
